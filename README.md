@@ -4,6 +4,10 @@ A six-wheel rover that detects obstacles, reverses, and steers around them using
 
 **My contribution.** I’m Unt Hpone Aung. I wrote the ESP32 firmware, ran the sensor experiments behind its calibration, and designed the first sensor mounts in Fusion 360. I also planned component orders, tracked the budget, and worked with Matthew Nicholls to match the firmware to his PCB. Varun Ajith, Robin Burgess, and Raina Mahtab developed the rover’s mechanical body and suspension. [Team and individual contributions](docs/team-contributions.md)
 
+![Team F’s six-wheel rover on paving, viewed from above between two benches](docs/photos/outdoor-overhead-view.jpg)
+
+*The assembled rover outdoors.* [View all six project photos](docs/photos/README.md)
+
 **What the trials showed.** The first outdoor run exposed a problem that the indoor tests had hidden. When there was nothing within sensor range, the rover interpreted the missing readings as a reason to stop. I revised the driving logic, and the team secured the wiring. The team reported that the firmware ran smoothly at the final trial until a damaged screw let a wheel detach. [Field trials and remaining limits](docs/field-trials.md)
 
 | Explore | What you’ll find |

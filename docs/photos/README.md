@@ -1,28 +1,28 @@
-# Rover photo gallery
+# Rover photos
 
-Six photographs of Team F’s six-wheel rover, from the drive electronics on the bench to the assembled chassis outdoors. [Project overview](../../README.md) · [Team contributions](../team-contributions.md)
+Six photos show Team F’s rover during assembly and outdoor testing. [Project overview](../../README.md) · [Team contributions](../team-contributions.md)
 
-## Outdoor views
+## Outdoor testing
 
-| Suspension from the side | Chassis from above |
+| Side view | Overhead view |
 | --- | --- |
-| ![The rover on paving beside a bench, with three wheels and the silver suspension links visible on the near side](outdoor-side-view.jpg) | ![The assembled blue and clear rover viewed diagonally from above between two outdoor benches](outdoor-overhead-view.jpg) |
-| The side view shows how the three wheels on one side connect to the rocker and bogie. Varun Ajith, Robin Burgess, and Raina Mahtab developed the mechanical body and suspension. | The overhead view shows the width of the wheel tracks relative to the body, and the angled panels at the nose. |
+| ![Three wheels and silver suspension arms on the near side of the rover](outdoor-side-view.jpg) | ![The blue and clear rover on paving between two benches](outdoor-overhead-view.jpg) |
+| The rocker and bogie connect three wheels on each side. | The angled nose panels carry the ultrasonic sensors. |
 
-The [field trial notes](../field-trials.md) describe the rover’s behaviour on the course and why the final run ended.
+Varun Ajith, Robin Burgess, and Raina Mahtab developed the body and suspension. [Field trials](../field-trials.md)
 
-## Emergency stop and battery access
+## Chassis
 
-| Emergency stop | Open chassis |
+| Emergency stop | Battery access |
 | --- | --- |
-| ![A red mushroom emergency-stop button on a clear panel, with metal suspension links and blue motor housings beneath](emergency-stop-and-motor-mounts.jpg) | ![An open clear chassis with the red-and-black battery pack, wiring, and blue panel brackets visible](battery-access.jpg) |
-| The emergency stop sits on the outside of the clear panel. Below it, the printed blue shrouds support the motors where they project from the suspension arms. | The open panel exposes the battery for removal. Making the battery accessible was a design requirement because the differential pivot occupied part of the lid. |
+| ![Red emergency-stop button on a clear panel above blue motor shrouds](emergency-stop-and-motor-mounts.jpg) | ![Open panel exposing the red-and-black battery and its wiring](battery-access.jpg) |
+| The stop is accessible from outside. The blue shrouds support the motors. | The front panel opens so the battery can be removed. |
 
-## Drive electronics and wiring
+## Electronics
 
-| PCB on the bench | Electronics in the chassis |
+| Carrier PCB | Installed wiring |
 | --- | --- |
-| ![A green carrier PCB on a workbench with a black dual-channel motor driver, power electronics, and terminal blocks](drive-electronics.jpg) | ![Top-down view inside the clear rover body, with the battery in the centre and wiring routed to electronics on either side](chassis-wiring.jpg) |
-| Matthew Nicholls designed the carrier PCB. The black Cytron motor driver on it controls the left and right sides of the rover. | The battery takes up much of the centre of the chassis. Unt Hpone Aung, who wrote the ESP32 firmware, worked with Matthew to match the motor and sensor pin assignments to the PCB. |
+| ![Green carrier PCB with black motor driver, power electronics, and terminal blocks](drive-electronics.jpg) | ![Battery in the centre of the chassis with electronics and wiring to either side](chassis-wiring.jpg) |
+| Matthew Nicholls designed the PCB. The Cytron driver controls the two sides of the rover. | Unt Hpone Aung matched the firmware’s motor and sensor pins to Matthew’s board. |
 
-The [mechanical and electrical design notes](../mechanical-and-electrical.md) explain how the board, battery access, and suspension changed after the indoor trial.
+[Mechanical and electrical design](../mechanical-and-electrical.md)

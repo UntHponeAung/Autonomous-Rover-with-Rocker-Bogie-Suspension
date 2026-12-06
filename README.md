@@ -1,18 +1,14 @@
 # Autonomous rover with rocker-bogie suspension
 
-A six-wheel rover that detects obstacles, reverses, and steers around them using three forward-facing distance sensors. A five-person team at the University of Southampton built and tested it indoors and outdoors for the ELEC2300 Rover Design Exercise in 2025–26.
+A six-wheel rover that steers around obstacles and uses a passive suspension to keep its wheels in contact with uneven ground. Team F built it for the University of Southampton’s ELEC2300 Rover Design Exercise in 2025–26.
 
-**My contribution.** I’m Unt Hpone Aung. I wrote the ESP32 firmware, ran the sensor experiments behind its calibration, and designed the first sensor mounts in Fusion 360. I also planned component orders, tracked the budget, and worked with Matthew Nicholls to match the firmware to his PCB. Varun Ajith, Robin Burgess, and Raina Mahtab developed the rover’s mechanical body and suspension. [Team and individual contributions](docs/team-contributions.md)
+![Team F’s rover outdoors, with the six wheels and angled front panels visible](docs/photos/outdoor-overhead-view.jpg)
 
-![Team F’s six-wheel rover on paving, viewed from above between two benches](docs/photos/outdoor-overhead-view.jpg)
-
-*The assembled rover outdoors.* [View all six project photos](docs/photos/README.md)
-
-**What the trials showed.** The first outdoor run exposed a problem that the indoor tests had hidden. When there was nothing within sensor range, the rover interpreted the missing readings as a reason to stop. I revised the driving logic, and the team secured the wiring. The team reported that the firmware ran smoothly at the final trial until a damaged screw let a wheel detach. [Field trials and remaining limits](docs/field-trials.md)
+**My contribution.** I’m Unt Hpone Aung. I wrote the ESP32 firmware, tested and calibrated the distance sensors, designed the first sensor mounts, and managed procurement. I worked with Matthew Nicholls on PCB integration. Varun Ajith, Robin Burgess, and Raina Mahtab developed the body and suspension. [Team contributions](docs/team-contributions.md)
 
 ## How the rover avoids an obstacle
 
-A chair leg can be close to one angled ultrasonic sensor while the front optical sensor sees open space. The ESP32 uses the nearest valid reading, so a single sensor can spot the obstacle that starts a detour.
+A chair leg can be close to one side of the rover while the centre sensor sees open space. The ESP32 checks the nearest valid reading from all three sensors before deciding whether to turn.
 
 ```mermaid
 flowchart TD
@@ -30,14 +26,14 @@ flowchart TD
     escape --> sense
 ```
 
-The two motor channels steer the rover while the rocker-bogie arms let its wheels follow uneven ground. In the forward state, the prototype keeps driving if no reading is valid or fewer than two sensors are healthy. [Firmware walkthrough](docs/firmware.md)
+## Field result
 
-| Explore | What you’ll find |
-| --- | --- |
-| [Mechanical and electrical design](docs/mechanical-and-electrical.md) | How six driven wheels, a passive differential, the chassis, and a custom PCB fit together under a £120 budget cap. |
-| [Sensor experiment](docs/sensing-experiment.md) · [803 recorded observations](docs/sensor-readings.csv) | How optical and ultrasonic range readings changed with distance and target angle, and what that meant for calibration. |
-| [Firmware walkthrough](docs/firmware.md) · [C++ source](src) | Filtering, sensor health, the six-state avoidance sequence, and the open-course fallback. |
-| [Team and individual contributions](docs/team-contributions.md) | Who designed, built, printed, and integrated the different parts. |
-| [Field trials](docs/field-trials.md) | What broke, what changed between runs, and which improvements remained open. |
+In the first outdoor trial, the rover stopped whenever there was nothing in sensor range. I changed the forward logic to handle an empty course, and the team secured the wiring. The team reported that the firmware ran smoothly in the final trial until a damaged screw let a wheel detach. A disconnected sensor can still look like open space to the controller. [Field trials](docs/field-trials.md)
 
-**Project record.** The mechanical design and trial outcomes come from the joint *Rover Team F Report* (2026). My *Rover Logbook* and *Individual Contribution Report* supply the sensor readings, firmware listings, and account of my own work. The source in this repository was transcribed from the logbook. [Transcription notes](docs/firmware.md#source-and-build-context)
+## Project files
+
+- [Firmware guide](docs/firmware.md) and [C++ source](src)
+- [Sensor experiment](docs/sensing-experiment.md) and [803 recorded readings](docs/sensor-readings.csv)
+- [Mechanical and electrical design](docs/mechanical-and-electrical.md) and [six build photos](docs/photos/README.md)
+
+The design and trials come from the joint *Rover Team F Report*. My *Rover Logbook* and *Individual Contribution Report* document the sensor measurements, firmware, and my role. [Source transcription notes](docs/firmware.md#source-and-build-context)
